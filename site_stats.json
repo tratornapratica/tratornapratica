@@ -1,1 +1,146 @@
-{"N": 3278, "F": 1699, "letg": 51.83, "lima": 1892, "limaF": 1663, "letlima": 87.9, "prf": 1386, "prfF": 36, "rur": 1874, "rurF": 1655, "letrur": 88.31, "rod": 1404, "rodF": 44, "letrod": 3.13, "topuf": ["MG", 274, 56], "letuf": ["PR", 180, 74, 41.11], "ta": [1597, 90.42], "tipos": {"Colisão": [432, 384, 88.89], "Colisao traseira": [429, 10, 2.33], "Colisao lateral": [299, 0, 0.0], "Capotamento": [271, 215, 79.34], "Atropelamento": [243, 230, 94.65], "Colisao Transversal": [217, 1, 0.46], "Esmagamento": [144, 120, 83.33], "Queda de máquina": [79, 71, 89.87]}, "ano": {"2010": 251, "2011": 186, "2012": 89, "2013": 649, "2014": 224, "2015": 172, "2016": 185, "2017": 141, "2018": 3, "2019": 13, "2020": 4, "2021": 13, "2022": 17, "2023": 47, "2024": 32, "2025": 66, "2026": 237}}
+{
+  "fonte": "LIMA/UFC — alertas de imprensa (Google Alerts) analisados um a um, com deduplicação auditada",
+  "consolidacao": "2026-12-27",
+  "atualizacao": "semanal",
+  "N": 16178,
+  "comMorte": 8500,
+  "comMortePct": 52.5,
+  "semMorte": 3457,
+  "desfechoDesconhecido": 4221,
+  "notaDesfecho": "Os alertas de imprensa noticiam mais os casos com morte: o percentual de casos com morte é viés de seleção da cobertura, não taxa de letalidade.",
+  "mecanismos": {
+    "Capotamento": [
+      2625,
+      16.2
+    ],
+    "Colisão": [
+      2513,
+      15.5
+    ],
+    "Atropelamento": [
+      1261,
+      7.8
+    ],
+    "Esmagamento": [
+      761,
+      4.7
+    ],
+    "Incêndio": [
+      277,
+      1.7
+    ],
+    "Queda": [
+      172,
+      1.1
+    ],
+    "Choque elétrico": [
+      81,
+      0.5
+    ],
+    "Outro": [
+      61,
+      0.4
+    ],
+    "TDP/cardan": [
+      59,
+      0.4
+    ],
+    "Desconhecido": [
+      8368,
+      51.7
+    ]
+  },
+  "mecanismoConhecido": 7810,
+  "capotamentoColisaoConhecidosPct": 65.8,
+  "equipamentos": {
+    "Trator": [
+      14238,
+      88.0
+    ],
+    "Máquina agrícola": [
+      828,
+      5.1
+    ],
+    "Colheitadeira": [
+      624,
+      3.9
+    ]
+  },
+  "locais": {
+    "Lavoura/campo": [
+      3184,
+      19.7
+    ],
+    "Via pública/rodovia": [
+      2938,
+      18.2
+    ],
+    "Pátio/oficina/transporte": [
+      170,
+      1.1
+    ],
+    "Outro": [
+      15,
+      0.1
+    ],
+    "Desconhecido": [
+      9871,
+      61.0
+    ]
+  },
+  "localConhecido": 6307,
+  "campoViaConhecidosPct": [
+    50.5,
+    46.6
+  ],
+  "ufIdentificada": 4197,
+  "topUF": [
+    [
+      "SC",
+      830
+    ],
+    [
+      "PR",
+      748
+    ],
+    [
+      "RS",
+      606
+    ],
+    [
+      "MT",
+      344
+    ],
+    [
+      "MG",
+      312
+    ],
+    [
+      "SP",
+      253
+    ],
+    [
+      "MS",
+      189
+    ],
+    [
+      "GO",
+      135
+    ]
+  ],
+  "coberturaAlertas": {
+    "2016": 4,
+    "2017": 463,
+    "2018": 759,
+    "2019": 756,
+    "2020": 831,
+    "2021": 914,
+    "2022": 1477,
+    "2023": 1858,
+    "2024": 2684,
+    "2025": 2918,
+    "2026": 3514
+  },
+  "notaCobertura": "Casos por ano do ALERTA (cobertura da coleta). Não é série anual de acidentes: a data do acidente só é sustentada em 605 casos.",
+  "notaTotal": "O total confirmado é um teto: títulos reescritos por veículos diferentes podem esconder duplicatas residuais."
+}
