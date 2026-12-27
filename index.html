@@ -759,7 +759,7 @@
     <div class="container">
       <div class="section-head" style="text-align: center; margin-bottom: 40px;">
         <h2 class="section-title">Estatísticas de <span class="gold">Acidentes</span></h2>
-        <p style="color: #A8B0AB; max-width: 700px; margin: 10px auto 0;">Dados reais sistematizados pelo <strong style="color:#F5B800">Banco Brasil Tratores</strong> (fusão PRF + LIMA/UFC) sobre acidentes com tratores e máquinas agrícolas no Brasil. Fusão Epidemiológica PRF + LIMA · 3.278 registros · 27 UFs · 2007–2026 · Atualizado em 08/11/2026.</p>
+        <p style="color: #A8B0AB; max-width: 700px; margin: 10px auto 0;">Casos confirmados a partir de alertas de imprensa analisados um a um pelo <strong style="color:#F5B800">LIMA/UFC</strong> (Laboratório de Investigação de Acidentes com Máquinas Agrícolas), com deduplicação auditada. <strong>16.178 casos</strong> · alertas de 2017–2026 · <strong>Dados atualizados semanalmente</strong>.</p>
       </div>
       
       <div class="authority-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;">
@@ -768,8 +768,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           </div>
           <div>
-            <span class="num">3.278</span>
-            <span class="lbl">Registros Totais (Fusão PRF+LIMA)</span>
+            <span class="num">16.178</span>
+            <span class="lbl">Casos Confirmados (LIMA/UFC)</span>
           </div>
         </div>
         
@@ -778,8 +778,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
           </div>
           <div>
-            <span class="num" style="color: #FF4444;">1.699</span>
-            <span class="lbl">Mortes Confirmadas</span>
+            <span class="num" style="color: #FF4444;">8.500</span>
+            <span class="lbl">Casos com Morte Registrada</span>
           </div>
         </div>
 
@@ -788,8 +788,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
           </div>
           <div>
-            <span class="num">51,8%</span>
-            <span class="lbl">Taxa de Fatalidade Global</span>
+            <span class="num">88,0%</span>
+            <span class="lbl">dos Casos Envolvem Trator</span>
           </div>
         </div>
 
@@ -798,11 +798,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           </div>
           <div>
-            <span class="num">88,5%</span>
-            <span class="lbl">Letalidade Rural (LIMA)</span>
+            <span class="num">65,8%</span>
+            <span class="lbl">Capotamento + Colisão (mecanismos identificados)</span>
           </div>
         </div>
       </div>
+
+      <p style="color: #A8B0AB; text-align: center; max-width: 760px; margin: 28px auto 0; font-size: 0.9rem; line-height: 1.6;">Nota metodológica: casos confirmados a partir de alertas de imprensa analisados um a um pelo LIMA/UFC, com deduplicação auditada. A imprensa noticia mais os casos graves: os percentuais de morte refletem a cobertura, não a letalidade real. O total é um teto confirmado — parte dos alertas não traz mecanismo, local ou desfecho identificáveis.</p>
 
       <!-- Gráficos Interativos -->
       <div style="margin-top: 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr)); gap: 40px;">
@@ -816,7 +818,7 @@
 
       <!-- Gráfico de Pizza - Distribuição Percentual -->
       <div style="margin-top: 40px; background: rgba(255,255,255,0.02); border: 1px solid rgba(245,184,0,0.2); border-radius: 12px; padding: 24px; max-width: 600px; margin-left: auto; margin-right: auto;">
-        <h4 style="color: #fff; font-family: var(--display); text-transform: uppercase; margin-bottom: 20px; text-align: center; font-size: 1.1rem;">Distribuição Percentual de Tipos de Acidentes</h4>
+        <h4 style="color: #fff; font-family: var(--display); text-transform: uppercase; margin-bottom: 20px; text-align: center; font-size: 1.1rem;">Distribuição Percentual dos Mecanismos Identificados</h4>
         <canvas id="accidentTypePieChart" style="max-height: 450px;"></canvas>
       </div>
 
@@ -827,63 +829,65 @@
           <h4 style="color: #fff; font-family: var(--display); text-transform: uppercase; margin-bottom: 20px; text-align: center; font-size: 1rem;">Onde os Tratores se Acidentam</h4>
           <canvas id="chartLocalizacao" style="max-height: 400px;"></canvas>
         </div>
-        <!-- Gráfico de Letalidade Detalhada -->
+        <!-- Gráfico de Desfecho dos Casos -->
         <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(245,184,0,0.2); border-radius: 12px; padding: 24px;">
-          <h4 style="color: #fff; font-family: var(--display); text-transform: uppercase; margin-bottom: 20px; text-align: center; font-size: 1rem;">Taxa de Letalidade por Tipo</h4>
-          <canvas id="chartLetalidade" style="max-height: 400px;"></canvas>
+          <h4 style="color: #fff; font-family: var(--display); text-transform: uppercase; margin-bottom: 20px; text-align: center; font-size: 1rem;">Desfecho dos Casos Registrados</h4>
+          <p style="color: #A8B0AB; text-align: center; font-size: 0.85rem; margin: -8px auto 16px; max-width: 440px; line-height: 1.5;">A imprensa noticia mais os casos graves: a parcela com morte reflete a cobertura, não a letalidade real.</p>
+          <canvas id="chartDesfecho" style="max-height: 400px;"></canvas>
         </div>
       </div>
 
       <!-- Gráfico Comparativo Rodovia vs Lavoura -->
       <div style="margin-top: 40px; background: rgba(255,255,255,0.02); border: 1px solid rgba(245,184,0,0.2); border-radius: 12px; padding: 24px; max-width: 700px; margin-left: auto; margin-right: auto;">
-        <h4 style="color: #fff; font-family: var(--display); text-transform: uppercase; margin-bottom: 20px; text-align: center; font-size: 1.1rem;">Rodovia vs Lavoura: Comparação de Letalidade</h4>
+        <h4 style="color: #fff; font-family: var(--display); text-transform: uppercase; margin-bottom: 20px; text-align: center; font-size: 1.1rem;">Onde Acontecem: Campo × Via Pública</h4>
+        <p style="color: #A8B0AB; text-align: center; font-size: 0.9rem; margin: -8px auto 16px; max-width: 560px; line-height: 1.5;">Entre os 6.307 casos com local identificado: <strong style="color:#fff">campo 50,5%</strong> × <strong style="color:#fff">via pública 46,6%</strong> (pátio/oficina/transporte: 2,7%). Nos demais casos, o alerta não permitiu identificar o local.</p>
         <canvas id="chartRodoviaVsLavoura" style="max-height: 400px;"></canvas>
       </div>
 
-      <!-- Destaques da Fusão PRF + LIMA (atualizado 19/10/2026) -->
+      <!-- Destaques dos dados LIMA/UFC (consolidação 27/12/2026) -->
       <div style="margin-top: 60px;">
         <h3 style="color: #fff; font-family: var(--display); text-transform: uppercase; margin-bottom: 12px; text-align: center; font-size: 1.3rem;">O que os dados <span class="gold">revelam</span></h3>
-        <p style="color: #A8B0AB; text-align: center; max-width: 700px; margin: 0 auto 30px; font-size: 0.95rem;">As bases reúnem ocorrências de fontes e contextos diferentes. As diferenças de desfecho exigem considerar critérios de registro, gravidade e dados ausentes. A comparação entre esses registros, isoladamente, não demonstra a causa nem representa o risco de todos os acidentes no país.</p>
+        <p style="color: #A8B0AB; text-align: center; max-width: 700px; margin: 0 auto 30px; font-size: 0.95rem;">Os números abaixo vêm de alertas de imprensa analisados um a um pelo LIMA/UFC. Eles mostram o que a imprensa registra — e a imprensa noticia mais os casos graves. Por isso, nenhum percentual de morte nesta página é taxa de letalidade: ele reflete a cobertura jornalística, não o risco real de cada tipo de acidente.</p>
         <div class="authority-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
           <div class="authority-item" style="border-color: rgba(255,68,68,0.4);">
             <div>
               <!-- REVISAO 2026-10: destaque anterior retirado até validação de populações e denominadores -->
               <span class="num">Dados com contexto e limites</span>
-              <span class="lbl">a comparação campo × rodovia depende de populações e denominadores validados</span>
+              <span class="lbl">cada percentual considera apenas os casos com aquele campo identificado nos alertas</span>
             </div>
           </div>
           <div class="authority-item">
             <div>
-              <span class="num" style="color: #FF4444;">94,7%</span>
-              <span class="lbl">de letalidade em atropelamentos por trator (243 casos)</span>
+              <span class="num" style="color: #FF4444;">1.261</span>
+              <span class="lbl">atropelamentos registrados — 16,1% dos mecanismos identificados</span>
             </div>
           </div>
           <div class="authority-item">
             <div>
-              <span class="num" style="color: #FF4444;">79,3%</span>
-              <span class="lbl">de letalidade em capotamentos (271 casos)</span>
+              <span class="num" style="color: #FF4444;">2.625</span>
+              <span class="lbl">capotamentos registrados — o mecanismo mais frequente entre os identificados (33,6%)</span>
             </div>
           </div>
           <div class="authority-item">
             <div>
-              <span class="num">NR-31</span>
-              <span class="lbl">a norma mais infringida: 767 casos, 682 mortes</span>
+              <span class="num">88,0%</span>
+              <span class="lbl">dos casos envolvem trator (14.238 de 16.178); colheitadeiras somam 624 casos</span>
             </div>
           </div>
           <div class="authority-item">
             <div>
-              <span class="num">MG</span>
-              <span class="lbl">estado com mais casos (274); PR tem a maior letalidade (41,1%)</span>
+              <span class="num">SC</span>
+              <span class="lbl">estado com mais casos identificados (830), seguido de PR (748) e RS (606) — a UF é identificável em 4.197 casos</span>
             </div>
           </div>
           <div class="authority-item">
             <div>
-              <span class="num">BR-369</span>
-              <span class="lbl">rodovia mais letal (57%, 7 casos), no eixo MS–PR</span>
+              <span class="num">46,6%</span>
+              <span class="lbl">dos casos com local identificado ocorreram em via pública ou rodovia (2.938 casos)</span>
             </div>
           </div>
         </div>
-        <p style="color: #6f7873; text-align: center; max-width: 760px; margin: 28px auto 0; font-size: 0.8rem; line-height: 1.6;">Fonte: Banco Brasil Tratores (fusão PRF Datatran 2007–2012 + Banco LIMA/UFC 2012–2026), versão de 08/11/2026. Parte dos registros não traz tipo de acidente, causa ou ano informado; os gráficos consideram apenas os campos preenchidos.</p>
+        <p style="color: #6f7873; text-align: center; max-width: 760px; margin: 28px auto 0; font-size: 0.8rem; line-height: 1.6;">Fonte: LIMA/UFC — alertas de imprensa (Google Alerts, 2017–2026) analisados um a um, com deduplicação auditada; consolidação de 27/12/2026. Dados atualizados semanalmente. Parte dos alertas não traz mecanismo, local, desfecho ou UF identificáveis; os percentuais consideram os campos preenchidos. Fontes oficiais (PRF, DATASUS) formam uma camada separada de comparação e não são somadas a estes totais.</p>
       </div>
 
       <!-- Casos Reais -->
@@ -1568,11 +1572,11 @@
         new Chart(ctx, {
           type: 'bar',
           data: {
-            labels: ['Colisão', 'Colisão Traseira', 'Colisão Lateral', 'Capotamento', 'Atropelamento', 'Colisão Transversal', 'Esmagamento', 'Queda de Máquina'],
+            labels: ['Capotamento', 'Colisão', 'Atropelamento', 'Esmagamento', 'Incêndio', 'Queda', 'Choque Elétrico', 'Outro', 'TDP/Cardan'],
             datasets: [{
               label: 'Número de Casos',
-              data: [432, 429, 299, 271, 243, 217, 144, 79],
-              backgroundColor: ['#DC2626', '#EF4444', '#F87171', '#FCA5A5', '#FECACA', '#FEE2E2', '#FEF2F2', '#FFE4E4'],
+              data: [2625, 2513, 1261, 761, 277, 172, 81, 61, 59],
+              backgroundColor: ['#DC2626', '#EF4444', '#F87171', '#FCA5A5', '#FECACA', '#FEE2E2', '#FEF2F2', '#FFE4E4', '#FFF1F1'],
               borderColor: '#991B1B',
               borderWidth: 2,
               borderRadius: 8
@@ -1583,7 +1587,7 @@
             indexAxis: 'y',
             plugins: {
               legend: { display: true, labels: { color: '#E8ECE7' } },
-              title: { display: true, text: 'Tipos de Acidentes com Tratores', font: { size: 16, weight: 'bold' }, color: '#E8ECE7' }
+              title: { display: true, text: 'Mecanismos dos Acidentes Identificados', font: { size: 16, weight: 'bold' }, color: '#E8ECE7' }
             },
             scales: {
               x: { grid: { color: '#10171280' }, ticks: { color: '#A8B0AB' } },
@@ -1598,10 +1602,10 @@
         new Chart(ctx, {
           type: 'line',
           data: {
-            labels: ['2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+            labels: ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
             datasets: [{
-              label: 'Registros por Ano',
-              data: [251, 186, 89, 649, 224, 172, 185, 141, 3, 13, 4, 13, 17, 47, 32, 66, 237],
+              label: 'Casos por Ano do Alerta (cobertura da coleta)',
+              data: [4, 463, 759, 756, 831, 914, 1477, 1858, 2684, 2918, 3514],
               borderColor: '#DC2626',
               backgroundColor: 'rgba(220, 38, 38, 0.1)',
               borderWidth: 3,
@@ -1617,7 +1621,7 @@
             responsive: true,
             plugins: {
               legend: { display: true, labels: { color: '#E8ECE7' } },
-              title: { display: true, text: 'Evolução Anual de Registros', font: { size: 16, weight: 'bold' }, color: '#E8ECE7' }
+              title: { display: true, text: 'Cobertura da Coleta por Ano do Alerta', font: { size: 16, weight: 'bold' }, color: '#E8ECE7' }
             },
             scales: {
               x: { grid: { color: '#10171280' }, ticks: { color: '#A8B0AB' } },
@@ -1629,14 +1633,14 @@
 
       if(document.getElementById('accidentTypePieChart')){
         const ctxPie = document.getElementById('accidentTypePieChart').getContext('2d');
-        const totalAccidents = 2114;
+        const totalAccidents = 7810;
         new Chart(ctxPie, {
           type: 'doughnut',
           data: {
-            labels: ['Colisão', 'Colisão Traseira', 'Colisão Lateral', 'Capotamento', 'Atropelamento', 'Colisão Transversal', 'Esmagamento', 'Queda de Máquina'],
+            labels: ['Capotamento', 'Colisão', 'Atropelamento', 'Esmagamento', 'Incêndio', 'Queda', 'Choque Elétrico', 'Outro', 'TDP/Cardan'],
             datasets: [{
-              data: [432, 429, 299, 271, 243, 217, 144, 79],
-              backgroundColor: ['#FF6B6B', '#FF8C42', '#FFD93D', '#FF6B9D', '#C44569', '#F38181', '#AA96DA', '#FCBAD3'],
+              data: [2625, 2513, 1261, 761, 277, 172, 81, 61, 59],
+              backgroundColor: ['#FF6B6B', '#FF8C42', '#FFD93D', '#FF6B9D', '#C44569', '#F38181', '#AA96DA', '#FCBAD3', '#A8E6CF'],
               borderColor: '#1a1a1a',
               borderWidth: 2
             }]
@@ -1666,10 +1670,10 @@
         new Chart(ctxLoc, {
           type: 'bar',
           data: {
-            labels: ['Lavoura', 'Rodovia', 'Propriedade Rural', 'Outros'],
+            labels: ['Lavoura / Campo', 'Via Pública / Rodovia', 'Pátio / Oficina / Transporte', 'Outro'],
             datasets: [{
               label: 'Número de Acidentes',
-              data: [1874, 1404, 0, 0],
+              data: [3184, 2938, 170, 15],
               backgroundColor: ['#FF6B6B', '#4CAF50', '#FFD93D', '#9C27B0'],
               borderColor: '#1a1a1a',
               borderWidth: 1
@@ -1691,56 +1695,43 @@
         });
       }
 
-      // Gráfico de Letalidade Detalhada
-      if(document.getElementById('chartLetalidade')){
-        const ctxLet = document.getElementById('chartLetalidade').getContext('2d');
-        new Chart(ctxLet, {
-          type: 'bar',
+      // Gráfico de Desfecho dos Casos
+      if(document.getElementById('chartDesfecho')){
+        const ctxDesf = document.getElementById('chartDesfecho').getContext('2d');
+        new Chart(ctxDesf, {
+          type: 'doughnut',
           data: {
-            labels: ['Atropelamento', 'Colisão', 'Capotamento', 'Esmagamento', 'Queda', 'Colisão Traseira', 'Colisão Lateral', 'Colisão Transversal'],
+            labels: ['Com morte', 'Sem morte', 'Não informado'],
             datasets: [{
-              label: 'Taxa de Letalidade (%)',
-              data: [94.65, 88.89, 79.34, 83.33, 89.87, 2.33, 0, 0.46],
-              backgroundColor: ['#C8102E', '#E74C3C', '#E67E22', '#F39C12', '#F1C40F', '#F4D03F', '#52BE80', '#48C9B0'],
+              data: [8500, 3457, 4221],
+              backgroundColor: ['#C8102E', '#52BE80', '#6f7873'],
               borderColor: '#1a1a1a',
               borderWidth: 1
             }]
           },
           options: {
-            indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: true,
             plugins: {
               legend: { display: true, labels: { font: { size: 12 }, color: '#E8ECE7', padding: 15 } },
-              tooltip: { callbacks: { label: function(context) { return context.parsed.x.toFixed(2) + '%'; } } }
-            },
-            scales: {
-              x: { ticks: { color: '#A8B0AB' }, grid: { color: 'rgba(255,255,255,0.05)' }, max: 100 },
-              y: { ticks: { color: '#A8B0AB' }, grid: { display: false } }
+              tooltip: { callbacks: { label: function(context) { const pct = ((context.parsed / 16178) * 100).toFixed(1); return context.label + ': ' + context.parsed + ' casos (' + pct + '%)'; } } }
             }
           }
         });
       }
 
-      // Gráfico Comparativo Rodovia vs Lavoura
+      // Gráfico Comparativo Campo x Via Pública
       if(document.getElementById('chartRodoviaVsLavoura')){
         const ctxComp = document.getElementById('chartRodoviaVsLavoura').getContext('2d');
         new Chart(ctxComp, {
           type: 'bar',
           data: {
-            labels: ['Acidentes Registrados', 'Mortes Confirmadas', 'Taxa de Letalidade (%)'],
+            labels: ['Lavoura / Campo', 'Via Pública / Rodovia'],
             datasets: [
               {
-                label: 'Rodovia (PRF)',
-                data: [1404, 44, 3.13],
-                backgroundColor: '#4CAF50',
-                borderColor: '#1a1a1a',
-                borderWidth: 1
-              },
-              {
-                label: 'Lavoura (LIMA)',
-                data: [1874, 1655, 88.31],
-                backgroundColor: '#C8102E',
+                label: 'Casos com local identificado',
+                data: [3184, 2938],
+                backgroundColor: ['#FF6B6B', '#4CAF50'],
                 borderColor: '#1a1a1a',
                 borderWidth: 1
               }
@@ -1751,11 +1742,11 @@
             maintainAspectRatio: true,
             plugins: {
               legend: { display: true, labels: { font: { size: 12 }, color: '#E8ECE7', padding: 15 } },
-              tooltip: { callbacks: { label: function(context) { return context.dataset.label + ': ' + context.parsed.y.toFixed(2); } } }
+              tooltip: { callbacks: { label: function(context) { const pcts = ['50,5%', '46,6%']; return context.parsed.y + ' casos (' + pcts[context.dataIndex] + ' dos locais identificados)'; } } }
             },
             scales: {
               x: { ticks: { color: '#A8B0AB' }, grid: { color: 'rgba(255,255,255,0.05)' } },
-              y: { ticks: { color: '#A8B0AB' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+              y: { beginAtZero: true, ticks: { color: '#A8B0AB' }, grid: { color: 'rgba(255,255,255,0.05)' } }
             }
           }
         });
