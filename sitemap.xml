@@ -2,61 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tratornapratica.com.br/</loc>
-    <lastmod>2026-04-11</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tratornapratica.com.br/#sobre</loc>
-    <lastmod>2026-04-11</lastmod>
+    <loc>https://tratornapratica.com.br/#inicio</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tratornapratica.com.br/#banco</loc>
-    <lastmod>2026-04-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tratornapratica.com.br/#videos</loc>
-    <lastmod>2026-04-11</lastmod>
+    <loc>https://tratornapratica.com.br/#estatisticas</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tratornapratica.com.br/#livros</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tratornapratica.com.br/#pesquisas</loc>
-    <lastmod>2026-04-11</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tratornapratica.com.br/#materiais</loc>
-    <lastmod>2026-04-11</lastmod>
+    <loc>https://tratornapratica.com.br/#cursos</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://tratornapratica.com.br/#canais</loc>
-    <lastmod>2026-04-11</lastmod>
+    <loc>https://tratornapratica.com.br/#info</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://tratornapratica.com.br/#contato</loc>
-    <lastmod>2026-04-11</lastmod>
+    <loc>https://tratornapratica.com.br/#sobre</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tratornapratica.com.br/checklist-seguranca.pdf</loc>
-    <lastmod>2026-04-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://tratornapratica.com.br/#cta</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tratornapratica.com.br/ig</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tratornapratica.com.br/para-marcas.html</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

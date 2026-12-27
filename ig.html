@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Trator na Prática | Prof. Leonardo Monteiro</title>
-  <meta name="description" content="Checklist gratuito de seguranca com tratores ou parceria de marca com o Prof. Leonardo Monteiro - LIMA/UFC." />
-  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="Livros gratuitos, checklist de segurança, canal no WhatsApp e todas as redes do Prof. Leonardo Monteiro — Trator na Prática (LIMA/UFC)." />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0B0F0C" />
   <link rel="canonical" href="https://tratornapratica.com.br/ig" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tratornapratica.com.br/ig" />
-  <meta property="og:title" content="Trator na Pratica | Prof. Leonardo Monteiro" />
-  <meta property="og:description" content="Checklist gratuito de seguranca ou parceria de marca - escolha seu caminho." />
-  <meta property="og:image" content="https://tratornapratica.com.br/og-image.png" />
+  <meta property="og:title" content="Trator na Prática | Prof. Leonardo Monteiro" />
+  <meta property="og:description" content="Livros gratuitos, checklist de segurança e todos os canais do Prof. Leonardo Monteiro." />
+  <meta property="og:image" content="https://tratornapratica.com.br/og-image.jpg" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:site_name" content="Trator na Pratica" />
+  <meta property="og:site_name" content="Trator na Prática" />
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -63,12 +63,12 @@
     }
     img{max-width:100%;height:auto;display:block}
     a{color:inherit;text-decoration:none}
-    button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
     :root{
       --gold:#F5B800;
       --gold-2:#FFC93C;
       --gold-soft:rgba(245,184,0,.12);
+      --green:#25D366;
       --text:#E8ECE7;
       --text-dim:#A8B0AB;
       --border:rgba(255,255,255,.10);
@@ -118,101 +118,121 @@
 
     .sub{
       color:var(--text-dim);
-      font-size:.98rem;
-      max-width:380px;
-      margin:0 auto 34px;
+      font-size:.95rem;
+      margin-bottom:30px;
     }
+    .sub strong{color:#fff}
 
-    .choices{
-      display:flex;
-      flex-direction:column;
-      gap:16px;
-      width:100%;
-    }
-
-    .choice{
-      display:flex;
-      align-items:center;
-      gap:16px;
-      padding:20px 22px;
-      border-radius:18px;
-      border:1px solid var(--border);
-      background:rgba(255,255,255,.03);
+    .links{
+      display:flex;flex-direction:column;gap:12px;
       text-align:left;
-      transition:transform .2s ease, border-color .2s ease, background .2s ease;
     }
-    .choice:hover, .choice:active{
-      transform:translateY(-2px);
-      border-color:var(--gold);
-      background:rgba(245,184,0,.06);
-    }
-    .choice .ico{
-      flex-shrink:0;
-      width:48px;height:48px;border-radius:12px;
-      display:flex;align-items:center;justify-content:center;
-      font-size:1.5rem;
-    }
-    .choice.checklist .ico{background:var(--gold-soft)}
-    .choice.brand .ico{background:rgba(46,125,50,.18)}
-    .choice-text strong{
-      display:block;font-family:var(--display);font-weight:700;
-      font-size:1.02rem;text-transform:uppercase;letter-spacing:.01em;
-      color:var(--text);margin-bottom:3px;
-    }
-    .choice.checklist strong{color:var(--gold)}
-    .choice.brand strong{color:#7FD98A}
-    .choice-text small{color:var(--text-dim);font-size:.82rem;display:block}
-    .arrow{margin-left:auto;flex-shrink:0;color:var(--text-dim);font-size:1.2rem}
 
-    footer{
-      margin-top:40px;
-      text-align:center;
-      font-size:.78rem;
+    .lnk{
+      display:flex;align-items:center;gap:14px;
+      padding:15px 18px;
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius:14px;
+      transition:border-color .2s, background .2s, transform .2s;
+    }
+    .lnk:hover{border-color:var(--gold);background:rgba(245,184,0,.06);transform:translateY(-1px)}
+    .lnk .ico{font-size:1.35rem;line-height:1;flex-shrink:0}
+    .lnk .txt{display:flex;flex-direction:column;min-width:0}
+    .lnk .txt b{
+      font-family:var(--display);font-weight:600;text-transform:uppercase;
+      letter-spacing:.03em;font-size:.98rem;color:#fff;line-height:1.25;
+    }
+    .lnk .txt small{color:var(--text-dim);font-size:.8rem;line-height:1.35}
+
+    .lnk.primary{
+      background:linear-gradient(135deg, var(--gold), var(--gold-2));
+      border-color:transparent;
+    }
+    .lnk.primary .txt b{color:#141414}
+    .lnk.primary .txt small{color:rgba(20,20,20,.75)}
+    .lnk.primary:hover{background:linear-gradient(135deg, var(--gold-2), var(--gold))}
+
+    .lnk.wa{border-color:rgba(37,211,102,.45)}
+    .lnk.wa:hover{border-color:var(--green);background:rgba(37,211,102,.07)}
+
+    .foot{
+      margin-top:30px;
       color:var(--text-dim);
+      font-size:.78rem;
     }
-    footer a{color:var(--gold);font-weight:600}
-
-    @media (max-width:420px){
-      .choice{padding:16px 16px}
-    }
+    .foot span{color:var(--gold)}
   </style>
 </head>
 <body>
-
-  <div class="wrap">
+  <main class="wrap">
     <div class="card">
       <div class="avatar">
-        <img src="/professor.jpg" alt="Prof. Leonardo Monteiro" />
+        <img src="/assets/images/professor-circular.webp" alt="Prof. Leonardo Monteiro" />
       </div>
-      <div class="eyebrow">Prof. Dr. &middot; Coord. LIMA/UFC</div>
-      <h1>Trator na <span>Pratica</span></h1>
-      <p class="sub">O que voce procura hoje?</p>
+      <span class="eyebrow">Trator na Prática</span>
+      <h1>Prof. <span>Leonardo Monteiro</span></h1>
+      <p class="sub"><strong>Prof. Dr. da UFC há 16 anos</strong> • Trator na Prática<br/>Segurança e mecanização agrícola, direto do campo.</p>
 
-      <div class="choices">
-        <a class="choice checklist" href="/checklist-seguranca.pdf" onclick="trackChoice('checklist')" target="_blank" rel="noopener">
-          <div class="ico">&#128692;</div>
-          <div class="choice-text">
-            <strong>Checklist gratis de seguranca</strong>
-            <small>Baseado em +3.100 acidentes analisados pelo LIMA/UFC</small>
-          </div>
-          <div class="arrow">&rarr;</div>
+      <nav class="links" aria-label="Links do Prof. Leonardo Monteiro">
+        <a class="lnk primary" href="https://muse.ai/s/baixar-os-livros-trator-na-pratica-xdxw7ixte8xlxzxnxp/ViGGkogjcepiIMohaHGAMURVrtmF7n6ic8Oafq6xAE8" target="_blank" rel="noopener" onclick="trackChoice('livros')">
+          <span class="ico" aria-hidden="true">📚</span>
+          <span class="txt"><b>Baixar os 3 livros grátis</b><small>Cadastro rapidinho e os livros liberam na hora</small></span>
         </a>
 
-        <a class="choice brand" href="/para-marcas.html" onclick="trackChoice('marca')">
-          <div class="ico">&#129309;</div>
-          <div class="choice-text">
-            <strong>Sou marca / quero parceria</strong>
-            <small>Media kit, audiencia e formatos de publicidade</small>
-          </div>
-          <div class="arrow">&rarr;</div>
+        <a class="lnk wa" href="https://whatsapp.com/channel/0029Vb9cSY1EgGfGEfCOSv0w" target="_blank" rel="noopener" onclick="trackChoice('canal_whatsapp')">
+          <span class="ico" aria-hidden="true">📲</span>
+          <span class="txt"><b>Canal Radar da Mecanização</b><small>WhatsApp · dicas, casos reais e avisos</small></span>
         </a>
-      </div>
 
-      <footer>
-        Site completo em <a href="/">tratornapratica.com.br</a>
-      </footer>
+        <a class="lnk" href="/checklist-seguranca.pdf" target="_blank" rel="noopener" onclick="trackChoice('checklist')">
+          <span class="ico" aria-hidden="true">✅</span>
+          <span class="txt"><b>Checklist de segurança grátis</b><small>Baseado em 16.178 casos analisados pelo LIMA/UFC</small></span>
+        </a>
+
+        <a class="lnk" href="https://www.youtube.com/@tratornapratica" target="_blank" rel="noopener" onclick="trackChoice('youtube')">
+          <span class="ico" aria-hidden="true">▶️</span>
+          <span class="txt"><b>YouTube</b><small>@tratornapratica · aulas e análises completas</small></span>
+        </a>
+
+        <a class="lnk" href="https://www.tiktok.com/@tratornapratica" target="_blank" rel="noopener" onclick="trackChoice('tiktok')">
+          <span class="ico" aria-hidden="true">🎵</span>
+          <span class="txt"><b>TikTok</b><small>@tratornapratica · cortes e bastidores</small></span>
+        </a>
+
+        <a class="lnk" href="https://www.instagram.com/profleonardomonteiro" target="_blank" rel="noopener" onclick="trackChoice('ig_prof')">
+          <span class="ico" aria-hidden="true">📸</span>
+          <span class="txt"><b>@profleonardomonteiro</b><small>Instagram · perfil principal, conteúdo diário</small></span>
+        </a>
+
+        <a class="lnk" href="https://www.instagram.com/acidentestrator" target="_blank" rel="noopener" onclick="trackChoice('ig_acidentes')">
+          <span class="ico" aria-hidden="true">🚨</span>
+          <span class="txt"><b>@acidentestrator</b><small>Instagram · casos reais de acidentes</small></span>
+        </a>
+
+        <a class="lnk" href="https://www.instagram.com/turmadoliminha" target="_blank" rel="noopener" onclick="trackChoice('ig_liminha')">
+          <span class="ico" aria-hidden="true">🎓</span>
+          <span class="txt"><b>@turmadoliminha</b><small>Instagram · mecanização em animação</small></span>
+        </a>
+
+        <a class="lnk" href="https://www.facebook.com/profleonardomonteiro" target="_blank" rel="noopener" onclick="trackChoice('fb_prof')">
+          <span class="ico" aria-hidden="true">👍</span>
+          <span class="txt"><b>Prof. Leonardo Monteiro</b><small>Facebook · página oficial</small></span>
+        </a>
+
+        <a class="lnk" href="https://www.facebook.com/acidentetrator" target="_blank" rel="noopener" onclick="trackChoice('fb_lima')">
+          <span class="ico" aria-hidden="true">🔬</span>
+          <span class="txt"><b>LIMA — Acidentes com Tratores</b><small>Facebook · página do LIMA/UFC</small></span>
+        </a>
+
+        <a class="lnk" href="https://tratornapratica.com.br/" onclick="trackChoice('site')">
+          <span class="ico" aria-hidden="true">🌐</span>
+          <span class="txt"><b>Site completo</b><small>tratornapratica.com.br</small></span>
+        </a>
+      </nav>
+
+      <p class="foot">© 2026 <span>Trator na Prática</span> · LIMA/UFC</p>
     </div>
-  </div>
-
+  </main>
 </body>
 </html>
