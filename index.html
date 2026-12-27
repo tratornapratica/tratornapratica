@@ -454,6 +454,14 @@
       transition:background .25s ease, transform .2s ease
     }
     .lead-form button:hover{background:var(--gold-2);transform:translateY(-2px)}
+    .info-lead .canal-btn{
+      margin-top:auto;display:block;text-align:center;text-decoration:none;
+      padding:14px;border-radius:8px;background:#25D366;
+      color:#fff;font-weight:800;font-size:.82rem;
+      text-transform:uppercase;letter-spacing:.14em;
+      transition:background .25s ease, transform .2s ease
+    }
+    .info-lead .canal-btn:hover{background:#1eb856;transform:translateY(-2px)}
 
     /* ===== DEPOIMENTOS ===== */
     #depoimentos{background:var(--bg-1)}
@@ -1380,19 +1388,8 @@
       <!-- Coluna 3: Lead -->
       <div class="info-col info-lead">
         <h3>Receba <span class="gold">Dicas Exclusivas</span></h3>
-        <p>Cadastre-se e receba dicas práticas de segurança, mecanização e produtividade no campo.</p>
-        <form class="lead-form" onsubmit="return tpEnviarLead(event)" novalidate>
-          <div class="lead-input">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-            <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required />
-          </div>
-
-          <div class="lead-input">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-            <input type="email" id="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required />
-          </div>
-          <button type="submit">Quero Receber Conteúdos</button>
-        </form>
+        <p>As dicas, casos reais e avisos agora saem no canal do WhatsApp.</p>
+        <a class="canal-btn" href="https://whatsapp.com/channel/0029Vb9cSY1EgGfGEfCOSv0w" target="_blank" rel="noopener">📲 Seguir o canal Radar da Mecanização</a>
       </div>
 
     </div>
@@ -1535,21 +1532,6 @@
         });
       });
     })();
-
-    function tpEnviarLead(e){
-      e.preventDefault();
-      var nome  = (document.getElementById('nome').value || '').trim();
-      var email = (document.getElementById('email').value || '').trim();
-      if(!nome || !email){
-        alert('Por favor, preencha todos os campos.');
-        return false;
-      }
-      var msg = 'Ola! Quero receber conteudos do Trator na Pratica.%0A'
-              + '%0A*Nome:* ' + encodeURIComponent(nome)
-              + '%0A*E-mail:* ' + encodeURIComponent(email);
-      window.open('https://wa.me/5585999550114?text=' + msg, '_blank', 'noopener');
-      return false;
-    }
 
     (function(){
       var sections = document.querySelectorAll('section[id]');
