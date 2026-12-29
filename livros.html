@@ -596,35 +596,33 @@
         if (name.length < 2) { showError("Informe seu nome."); nameInput.focus(); return; }
         if (onlyDigits(whatsapp).length < 10) { showError("Informe o WhatsApp com DDD."); waInput.focus(); return; }
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Liberando…";
+        // LIBERA PRIMEIRO: os livros aparecem na hora, sem esperar o serviço
+        // de e-mail responder. O cadastro é enviado em segundo plano.
+        saveLocal(name, whatsapp);
+        showThanks(name);
+        if (window.gtag) gtag("event", "lead_livros", { method: "formsubmit" });
 
-        fetch(FORMSUBMIT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            nome: name,
-            whatsapp: whatsapp,
-            _subject: "Novo cadastro — Livros grátis (site Trator na Prática)",
-            _template: "table",
-            _captcha: "false",
-            origem: "tratornapratica.com.br/livros"
-          })
-        })
-          .then(function (r) {
-            if (!r.ok) throw new Error("formsbumit " + r.status);
-            return r.json().catch(function () { return {}; });
-          })
-          .then(function () {
-            saveLocal(name, whatsapp);
-            showThanks(name);
-            if (window.gtag) gtag("event", "lead_livros", { method: "formsubmit" });
-          })
-          .catch(function () {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "📚 Baixar os 3 livros grátis";
-            showError("Não consegui concluir o cadastro agora. Confira sua conexão e tente de novo — ou chama no WhatsApp (85) 99955-0114 que a gente libera pra você.");
+        var payload = JSON.stringify({
+          nome: name,
+          whatsapp: whatsapp,
+          _subject: "Novo cadastro — Livros grátis (site Trator na Prática)",
+          _template: "table",
+          _captcha: "false",
+          origem: "tratornapratica.com.br/livros"
+        });
+        function sendLead(attempt) {
+          fetch(FORMSUBMIT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: payload,
+            keepalive: true
+          }).then(function (r) {
+            if (!r.ok) throw new Error("formsubmit " + r.status);
+          }).catch(function () {
+            if (attempt < 2) setTimeout(function () { sendLead(attempt + 1); }, 4000);
           });
+        }
+        sendLead(1);
       });
 
       // ----- Dados opcionais (segundo envio, identificado pelo WhatsApp) -----
