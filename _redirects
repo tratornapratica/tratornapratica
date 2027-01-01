@@ -1,1 +1,12 @@
+# _redirects — tratornapratica.com.br (Netlify)
+#
+# REGRA NOVA (repasse pro painel, adicionada na v4 da página /livros):
+# a página chama /api/painel/actions na MESMA origem (mesmo domínio, sem
+# bloqueio cross-origin) e a Netlify repassa a chamada pro endpoint de
+# ações do painel "Baixar os Livros" e devolve a resposta ao navegador.
+# Precisa vir ANTES do curinga /* — a Netlify aplica a primeira regra
+# que casa com o caminho.
+/api/painel/*  https://muse.ai/s/baixar-os-livros-trator-na-pratica-xdxw7ixte8xlxzxnxp/ViGGkogjcepiIMohaHGAMURVrtmF7n6ic8Oafq6xAE8/:splat  200
+
+# Regra que já existia no site (preservada, sem alteração):
 /* /index.html 200
