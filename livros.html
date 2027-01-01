@@ -647,7 +647,7 @@
         var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
         return fetch(SPACE_ACTIONS_URL, {
           method: "POST",
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: action, args: args || {}, actionCallId: callId }),
           signal: ctrl ? ctrl.signal : undefined
         }).then(function (r) {
