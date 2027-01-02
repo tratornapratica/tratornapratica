@@ -1,4 +1,3 @@
-<!-- VERSÃO v3 — ROTA DO E-MAIL. RASCUNHO, NÃO PUBLICADA. Mesmo visual/textos da v1; muda só o mecanismo: cadastro via FormSubmit (como na v1) e cada download dispara um e-mail de evento "DOWNLOAD DE LIVRO — <título>", que o job de consolidação (3h) registra no painel via ações do Space pelo servidor. A API do painel recusou chamada cross-origin do navegador (diagnóstico fechado em 01/01/2027, v2/v2.1). Ver relatório antes de trocar a página no ar. -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -200,6 +199,8 @@
     .span2{grid-column:1/-1}
     .btn-submit{width:100%;padding:16px 24px;font-size:1rem}
     .privacy{color:var(--text-mute);font-size:.8rem;text-align:center}
+    .privacy a{color:var(--gold);text-decoration:underline}
+    .privacy input{accent-color:var(--gold);margin-right:5px}
 
     /* ===== OBRIGADO ===== */
     .thanks-panel{
@@ -355,23 +356,26 @@
         <div class="card" id="formCard">
           <h2>Cadastre-se e baixe os 3 livros</h2>
           <p class="hint">
-            É só nome e WhatsApp — os livros liberam na hora. Seus dados ficam com o
-            Prof. Leonardo, só pra contato sobre os livros e avisos.
+            Informe seu nome e WhatsApp com DDD. Os três PDFs aparecem assim que o cadastro for salvo.
           </p>
-          <form class="lead" id="leadForm" novalidate>
+          <form class="lead" id="leadForm" method="post" novalidate>
             <div class="field">
               <label for="f-name">Nome completo</label>
-              <input id="f-name" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required />
+              <input id="f-name" name="nome" type="text" autocomplete="name" placeholder="Seu nome" maxlength="100" required />
             </div>
             <div class="field">
               <label for="f-whatsapp">WhatsApp (com DDD)</label>
               <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(85) 99999-9999" required />
             </div>
+            <div hidden aria-hidden="true"><label for="f-company">Empresa</label><input id="f-company" type="text" tabindex="-1" autocomplete="off" /></div>
+            <label class="privacy span2" for="f-opt-in">
+              <input type="checkbox" id="f-opt-in" /> Quero receber dicas e novidades do Trator na Prática pelo WhatsApp (opcional).
+            </label>
             <p class="form-error span2" id="formError" role="alert" hidden></p>
             <div class="span2">
               <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">📚 Baixar os 3 livros grátis</button>
             </div>
-            <p class="privacy span2">Sem spam. Seus dados são usados apenas para contato do Trator na Prática sobre os livros e conteúdos de prevenção.</p>
+            <p class="privacy span2">O Trator na Prática registra o cadastro em uma planilha privada e registra os cliques de download por e-mail. Você pode pedir a remoção dos seus dados ou parar de receber novidades pelo <a href="/#cta">canal de contato</a>.</p>
           </form>
         </div>
 
@@ -536,27 +540,9 @@
     (function () {
       "use strict";
 
-      // ===== MECANISMO v3 — RASTREAMENTO PELA ROTA DO E-MAIL =====
-      // A API do painel "Baixar os Livros" (Space) não aceita chamadas do
-      // navegador vindas de outro domínio (bloqueio cross-origin —
-      // diagnóstico fechado e testado em 01/01/2027, nas versões v2 e v2.1).
-      // Por isso o rastreamento desta página é 100% via e-mail (FormSubmit):
-      //   1) Cadastro: como na v1 — salva nome+WhatsApp neste aparelho
-      //      (localStorage) e envia o lead por FormSubmit AJAX pro e-mail
-      //      do Leonardo; os livros liberam na hora.
-      //   2) Download: cada clique em "Baixar PDF" dispara, ANTES de abrir
-      //      o PDF, um evento por e-mail (FormSubmit AJAX, fire-and-forget
-      //      com 1 retentativa) com _subject "DOWNLOAD DE LIVRO — <título>"
-      //      e os campos nome, WhatsApp, livro (título+slug) e data/hora.
-      //      No máximo 1 evento por livro por sessão de página — cliques
-      //      repetidos só abrem o PDF (mesma regra de contagem do painel).
-      //   3) O job de consolidação (a cada 3h) lê esses e-mails e registra
-      //      o download no painel chamando as ações do Space pelo servidor
-      //      (registerLead -> leadId+token; getDownload com o slug), onde a
-      //      chamada funciona. Sem cadastro salvo neste aparelho, o clique
-      //      em baixar leva de volta ao formulário.
-      // O visitante NUNCA é travado pelo rastreamento: se o envio do
-      // evento falhar, o PDF abre mesmo assim.
+      // Cadastro confirmado na planilha; mantém o rastreamento de downloads e os
+      // dados opcionais por e-mail para não interferir no painel existente.
+      var LEAD_URL = "/.netlify/functions/livros-lead";
       var FORMSUBMIT_URL = "https://formsubmit.co/ajax/aiveca4@gmail.com";
       var SITE_PDF_BASE = "/livros/";
       var STORAGE_KEY = "tnp-livros-lead";
@@ -640,18 +626,6 @@
         });
       }
 
-      // ----- Cadastro (lead) por e-mail, como na v1 -----
-      function sendFormSubmitLead(name, whatsapp) {
-        fireFormSubmit(JSON.stringify({
-          nome: name,
-          whatsapp: whatsapp,
-          _subject: "Novo cadastro — Livros grátis (site Trator na Prática)",
-          _template: "table",
-          _captcha: "false",
-          origem: "tratornapratica.com.br/livros"
-        }));
-      }
-
       // ----- Evento de download por e-mail (o rastreamento da v3) -----
       function sendDownloadEvent(leadObj, title, slug) {
         fireFormSubmit(JSON.stringify({
@@ -670,20 +644,46 @@
       // Quem já se cadastrou neste aparelho vê os downloads direto.
       if (lead && lead.name) showThanks(lead.name);
 
-      leadForm.addEventListener("submit", function (ev) {
+      var pending = null;
+      leadForm.addEventListener("submit", async function (ev) {
         ev.preventDefault();
+        if (submitBtn.disabled) return;
         showError("");
         var name = nameInput.value.trim();
-        var whatsapp = waInput.value.trim();
-        if (name.length < 2) { showError("Informe seu nome."); nameInput.focus(); return; }
-        if (onlyDigits(whatsapp).length < 10) { showError("Informe o WhatsApp com DDD."); waInput.focus(); return; }
-
-        // Libera na hora (como na v1); o lead segue por e-mail em segundo plano.
-        lead = { name: name, whatsapp: whatsapp };
-        saveLocal(lead);
-        showThanks(name);
-        if (window.gtag) gtag("event", "lead_livros", { method: "formsubmit" });
-        sendFormSubmitLead(name, whatsapp);
+        var whatsapp = onlyDigits(waInput.value);
+        var optIn = document.getElementById("f-opt-in").checked;
+        if (name.length < 2 || name.length > 100 || !/\p{L}/u.test(name)) { showError("Informe seu nome."); nameInput.focus(); return; }
+        if (!/^[1-9][0-9][0-9]{8,9}$/.test(whatsapp)) { showError("Informe o WhatsApp com DDD."); waInput.focus(); return; }
+        var caption = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Salvando…";
+        leadForm.setAttribute("aria-busy", "true");
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 12000);
+        try {
+          if (!pending || pending.name !== name || pending.whatsapp !== whatsapp || pending.optIn !== optIn) {
+            pending = { id: crypto.randomUUID(), name: name, whatsapp: whatsapp, optIn: optIn };
+          }
+          var response = await fetch(LEAD_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.assign({}, pending, { company: document.getElementById("f-company").value })),
+            signal: ctrl.signal
+          });
+          if (!response.ok || (await response.json()).ok !== true) throw new Error("Cadastro não confirmado");
+          pending = null;
+          lead = { name: name, whatsapp: whatsapp };
+          saveLocal(lead);
+          showThanks(name);
+          if (window.gtag) gtag("event", "lead_livros", { method: "sheets" });
+        } catch (err) {
+          showError("Não conseguimos salvar o cadastro agora. Seus dados continuam no formulário; tente novamente.");
+        } finally {
+          clearTimeout(timer);
+          submitBtn.disabled = false;
+          submitBtn.textContent = caption;
+          leadForm.removeAttribute("aria-busy");
+        }
       });
 
       // ----- Downloads com evento por e-mail -----
@@ -703,7 +703,7 @@
           var title = btn.getAttribute("data-title") || slug;
           var url = SITE_PDF_BASE + btn.getAttribute("data-file");
           showDlError("");
-          var current = loadLocal();
+          var current = lead || loadLocal();
           if (!current || !current.name || !current.whatsapp) {
             showDlError("Faça o cadastro aqui em cima pra liberar os livros.");
             thanks.hidden = true;
@@ -735,7 +735,7 @@
         ev.preventDefault();
         optionalError.hidden = true;
         optionalOk.hidden = true;
-        var current = loadLocal() || {};
+        var current = lead || loadLocal() || {};
         var email = document.getElementById("f-email").value.trim();
         var cidade = document.getElementById("f-cidade").value.trim();
         var uf = document.getElementById("f-uf").value;
@@ -774,6 +774,9 @@
       document.getElementById("forgetBtn").addEventListener("click", function () {
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         lead = null;
+        pending = null;
+        leadForm.reset();
+        showError("");
         counted = {};
         showDlError("");
         thanks.hidden = true;
